@@ -114,14 +114,6 @@
     })(t0);
   })));
 
-  /* Photos d'accueil : elles glissent à des profondeurs différentes, sous la souris ou au défilement sur téléphone */
-  const trio = $('.trio');
-  if (trio && !calme.matches) {
-    const pose = (x, y) => { trio.style.setProperty('--mx', x); trio.style.setProperty('--my', y); };
-    if (souris) addEventListener('pointermove', e => scrollY < innerHeight && pose(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1), { passive: true });
-    else addEventListener('scroll', () => scrollY < innerHeight && pose(0, scrollY / innerHeight * 1.8), { passive: true });
-  }
-
   /* Relecture de la maquette : à retirer à la mise en ligne définitive */
   const r = $('#relecture');
   r.addEventListener('click', () => { const c = document.body.classList.toggle('sans-conf'); r.setAttribute('aria-pressed', c); r.textContent = (c ? 'Afficher' : 'Masquer') + ' les mentions «\u00a0à confirmer\u00a0»'; });
