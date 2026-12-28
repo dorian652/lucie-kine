@@ -18,6 +18,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2386214F'/%3E%3Cpath d='M9 7v18h7M19 7v18' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalBusiness","name":"Lucie Delhaye, kinésithérapeute","url":"https://dorian652.github.io/lucie-kine/","telephone":"+32476435054","medicalSpecialty":"Physiotherapy","areaServed":"Écaussinnes"}</script>
 </head>
 <body>
@@ -27,14 +29,14 @@
 <header class="tete">
   <div class="cadre">
     <a class="marque" href="#haut">Lucie Delhaye <span>Kinésithérapeute</span></a>
-    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <button class="btn clair petit bouton-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principal">
       <a href="#soins">Soins</a>
       <a href="#naissance">Grossesse et post-partum</a>
       <a href="#cabinet">Le cabinet</a>
       <a href="#tarifs">Tarifs</a>
       <a href="#questions">Questions</a>
-      <a class="btn" href="#contact">Prendre rendez-vous</a>
+      <a class="btn petit" href="#contact">Prendre rendez-vous</a>
     </nav>
   </div>
 </header>
@@ -44,14 +46,16 @@
 <section class="accueil" id="haut">
   <div class="cadre">
     <div class="accueil-texte">
-      <h1>Lucie Delhaye <span>Kinésithérapeute à Écaussinnes</span></h1>
+      <h1><span class="mot"><span>Lucie</span></span> <span class="mot"><span>Delhaye</span></span> <span class="metier">Kinésithérapeute à Écaussinnes</span></h1>
       <p>Kinésithérapie générale, rééducation périnéale, suivi avant et après la naissance. Je vous reçois au cabinet ou je me déplace chez vous.</p>
       <p class="actions"><a class="btn" href="tel:+32476435054">Appeler le 0476 43 50 54</a> <a class="btn clair" href="sms:+32476435054">Envoyer un SMS</a></p>
     </div>
-    <img src="photos/soins-1080.webp" srcset="photos/soins-560.webp 560w, photos/soins-1080.webp 1080w" sizes="(max-width:860px) 92vw, 600px" width="1080" height="1440" alt="La salle de soins du cabinet : table de traitement, murs blancs et grande porte vitrée" fetchpriority="high">
+  </div>
+  <div class="relief" data-photo="photos/soins-1080.webp" data-profondeur="photos/soins-profondeur.webp">
+    <img src="photos/soins-1080.webp" srcset="photos/soins-560.webp 560w, photos/soins-1080.webp 1080w" sizes="(max-width:860px) 100vw, 52vw" width="1080" height="1440" alt="La salle de soins du cabinet : table de traitement, murs blancs et grande porte vitrée" fetchpriority="high">
   </div>
   <div class="cadre">
-    <dl class="essentiel">
+    <dl class="essentiel bloc">
       <div><dt>Adresse</dt><dd>Rue Anselme Mary 46 D<br>7190 Écaussinnes <span class="conf">à confirmer</span></dd></div>
       <div><dt>Horaires</dt><dd>Du lundi au vendredi,<br>sur rendez-vous <span class="conf">à confirmer</span></dd></div>
       <div><dt>Conventionnée</dt><dd>Tarifs officiels de l'INAMI, remboursement par la mutualité</dd></div>
@@ -60,11 +64,12 @@
   </div>
 </section>
 
-<section id="soins">
+<section class="teinte" id="soins">
   <div class="cadre">
-    <h2>Soins</h2>
+    <h2 data-r>Soins</h2>
     <div class="soins">
-      <article>
+      <article class="bloc tuile" data-r="tuile">
+        <svg viewBox="0 0 200 140" aria-hidden="true"><path class="fin" d="M34 62H96V118M34 62V118M162 45A52 52 0 0 1 110 97"/><path d="M50 45H110"/><g class="jambe"><path d="M110 45V105H128"/></g><circle class="art" cx="50" cy="45" r="7"/><circle class="art plein" cx="110" cy="45" r="9"/></svg>
         <h3>Kinésithérapie générale</h3>
         <p>Pour une douleur, une blessure ou une rééducation après une opération, à tout âge.</p>
         <ul>
@@ -74,7 +79,8 @@
           <li>Rééducation après une opération <span class="conf">exemples à confirmer</span></li>
         </ul>
       </article>
-      <article>
+      <article class="bloc tuile" data-r="tuile">
+        <svg viewBox="0 0 200 140" aria-hidden="true"><path d="M90 58C72 54 62 20 42 22C20 25 22 62 42 76C54 84 62 92 66 106M110 58C128 54 138 20 158 22C180 25 178 62 158 76C146 84 138 92 134 106M90 58L100 88L110 58Z"/><path class="accent plancher" d="M66 106Q100 146 134 106"/><circle class="art plein" cx="66" cy="106" r="7"/><circle class="art plein" cx="134" cy="106" r="7"/></svg>
         <h3>Rééducation périnéale</h3>
         <p>Une prise en charge dans laquelle je me suis spécialisée et pour laquelle je continue à me former.</p>
         <ul>
@@ -83,7 +89,8 @@
           <li>Douleurs du bassin <span class="conf">exemples à confirmer</span></li>
         </ul>
       </article>
-      <article>
+      <article class="bloc tuile" data-r="tuile">
+        <svg viewBox="0 0 200 140" aria-hidden="true"><circle cx="92" cy="22" r="13"/><path d="M84 42C70 62 82 82 74 128"/><path class="ventre" d="M98 42C102 50 108 54 106 62C142 66 142 108 108 114V128"/><circle class="art plein bebe" cx="110" cy="88" r="10"/></svg>
         <h3>Suivi pré et postnatal</h3>
         <p>Un accompagnement pendant la grossesse, puis après l'accouchement.</p>
         <ul>
@@ -92,7 +99,8 @@
           <li>Récupération après la naissance <span class="conf">exemples à confirmer</span></li>
         </ul>
       </article>
-      <article>
+      <article class="bloc tuile" data-r="tuile">
+        <svg viewBox="0 0 200 140" aria-hidden="true"><path class="fin" d="M14 122H186"/><path d="M52 62L112 20L172 62M66 54V122M158 54V122"/><path class="fin" d="M98 122V78H126V122"/><path class="porte" d="M98 122V78H126V122"/><circle class="art plein visite" cx="28" cy="113" r="9"/></svg>
         <h3>Séances à domicile</h3>
         <p>Si vous ne pouvez pas vous déplacer, je viens chez vous, à Écaussinnes et dans les environs. <span class="conf">zone à confirmer</span></p>
       </article>
@@ -100,74 +108,87 @@
   </div>
 </section>
 
-<section class="teinte" id="naissance">
+<section id="naissance">
   <div class="cadre deux">
-    <img src="photos/reeducation-1080.webp" srcset="photos/reeducation-560.webp 560w, photos/reeducation-1080.webp 1080w" sizes="(max-width:860px) 92vw, 500px" width="1080" height="1440" alt="La salle de rééducation du cabinet, avec le ballon, les tapis et la table" loading="lazy">
+    <div class="photo" data-r="photo"><img src="photos/reeducation-1080.webp" srcset="photos/reeducation-560.webp 560w, photos/reeducation-1080.webp 1080w" sizes="(max-width:860px) 92vw, 560px" width="1080" height="1440" alt="La salle de rééducation du cabinet, avec le ballon, les tapis et la table" loading="lazy"></div>
     <div>
-      <h2>Grossesse et post-partum</h2>
-      <h3>Pendant la grossesse</h3>
-      <p>Les séances soulagent le dos et le bassin, entretiennent la mobilité et préparent l'accouchement : respiration, positions, poussée. <span class="conf">à confirmer</span></p>
-      <h3>Après l'accouchement</h3>
-      <p>La rééducation du périnée commence en général six à huit semaines après la naissance, avec l'accord de votre médecin ou de votre gynécologue. Vous pouvez venir avec votre bébé. <span class="conf">à confirmer</span></p>
-      <h3>Remboursement</h3>
-      <p>La mutualité rembourse jusqu'à neuf séances de kinésithérapie périnatale par grossesse, sur prescription.</p>
+      <h2 data-r>Grossesse et post-partum</h2>
+      <ol class="fil">
+        <li><h3>Pendant la grossesse</h3>
+          <p>Les séances soulagent le dos et le bassin, entretiennent la mobilité et préparent l'accouchement : respiration, positions, poussée. <span class="conf">à confirmer</span></p></li>
+        <li><h3>Après l'accouchement</h3>
+          <p>La rééducation du périnée commence en général six à huit semaines après la naissance, avec l'accord de votre médecin ou de votre gynécologue. Vous pouvez venir avec votre bébé. <span class="conf">à confirmer</span></p></li>
+      </ol>
+      <p class="bloc chiffre" data-r="tuile"><strong>9</strong> <span>séances de kinésithérapie périnatale remboursées par grossesse, sur prescription</span></p>
     </div>
   </div>
 </section>
 
-<section id="cabinet">
+<section class="teinte" id="cabinet">
   <div class="cadre deux inverse">
     <div>
-      <h2>Le cabinet</h2>
+      <h2 data-r>Le cabinet</h2>
       <p>Je m'appelle Lucie et je suis kinésithérapeute à Écaussinnes. Je prends en charge tous types de pathologies, au cabinet ou à domicile.</p>
       <p>Je me suis spécialisée en rééducation périnéale et en pré et post-partum. Je continue à me former dans ce domaine pour vous garantir la meilleure prise en charge possible.</p>
-      <h3>Votre première séance</h3>
-      <ol>
-        <li>Nous faisons le point sur vos douleurs, votre quotidien et vos objectifs.</li>
-        <li>J'examine la zone concernée et vos mouvements.</li>
-        <li>Nous commençons le traitement et je vous montre des exercices à faire chez vous.</li>
+      <h3 class="sous-titre">Votre première séance</h3>
+      <ol class="fil">
+        <li><p>Nous faisons le point sur vos douleurs, votre quotidien et vos objectifs.</p></li>
+        <li><p>J'examine la zone concernée et vos mouvements.</p></li>
+        <li><p>Nous commençons le traitement et je vous montre des exercices à faire chez vous.</p></li>
       </ol>
-      <h3>À apporter</h3>
-      <ul>
-        <li>Votre prescription médicale</li>
-        <li>Votre carte d'identité et une vignette de mutualité</li>
-        <li>Vos radios ou rapports médicaux, si vous en avez</li>
-        <li>Une tenue dans laquelle vous bougez facilement</li>
-      </ul>
     </div>
-    <img src="photos/lucie-708.webp" srcset="photos/lucie-480.webp 480w, photos/lucie-708.webp 708w" sizes="(max-width:860px) 92vw, 500px" width="708" height="944" alt="Lucie Delhaye dans son cabinet" loading="lazy">
+    <div class="colonne">
+      <div class="photo" data-r="photo"><img src="photos/lucie-708.webp" srcset="photos/lucie-480.webp 480w, photos/lucie-708.webp 708w" sizes="(max-width:860px) 92vw, 560px" width="708" height="944" alt="Lucie Delhaye dans son cabinet" loading="lazy"></div>
+      <div class="bloc apporter" data-r="tuile">
+        <h3>À apporter</h3>
+        <ul>
+          <li>Votre prescription médicale</li>
+          <li>Votre carte d'identité et une vignette de mutualité</li>
+          <li>Vos radios ou rapports médicaux, si vous en avez</li>
+          <li>Une tenue dans laquelle vous bougez facilement</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="teinte" id="tarifs">
+<section id="tarifs">
   <div class="cadre">
-    <h2>Tarifs</h2>
-    <p class="intro">Je suis conventionnée : j'applique les tarifs de l'INAMI. Avec une prescription, vous ne payez que votre part, la mutualité prend le reste en charge.</p>
-    <div class="defile">
+    <h2 data-r>Tarifs</h2>
+    <div class="tarifs-tete">
+      <p>Je suis conventionnée : j'applique les tarifs de l'INAMI. Avec une prescription, vous ne payez que votre part, la mutualité prend le reste en charge.</p>
+      <fieldset class="choix">
+        <legend>Votre situation</legend>
+        <label><input type="radio" name="bim" value="n" checked><span>Tarif habituel</span></label>
+        <label><input type="radio" name="bim" value="b"><span>Intervention majorée (BIM)</span></label>
+      </fieldset>
+    </div>
+    <div class="bloc tableau" data-r="tuile">
       <table role="table">
-        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Séance de 30 minutes</th><th scope="col" role="columnheader">Vous payez</th><th scope="col" role="columnheader">Avec intervention majorée (BIM)</th><th scope="col" role="columnheader">Honoraire total</th></tr></thead>
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Séance de 30 minutes</th><th scope="col" role="columnheader">Vous payez</th><th scope="col" role="columnheader">Remboursé</th><th scope="col" role="columnheader">Honoraire total</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row"><th scope="row" role="rowheader">Séance au cabinet</th><td role="cell" data-l="Vous payez">6,25 €</td><td role="cell" data-l="Avec intervention majorée (BIM)">2,50 €</td><td role="cell" data-l="Honoraire total">32,27 €</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Séance à domicile, déplacement compris</th><td role="cell" data-l="Vous payez">10,38 €</td><td role="cell" data-l="Avec intervention majorée (BIM)">6,63 €</td><td role="cell" data-l="Honoraire total">39,63 €</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Suivi périnatal au cabinet</th><td role="cell" data-l="Vous payez">6,25 €</td><td role="cell" data-l="Avec intervention majorée (BIM)">2,50 €</td><td role="cell" data-l="Honoraire total">32,27 €</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Pathologie lourde (liste E) au cabinet</th><td role="cell" data-l="Vous payez">3,88 €</td><td role="cell" data-l="Avec intervention majorée (BIM)">1,38 €</td><td role="cell" data-l="Honoraire total">32,27 €</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Pathologie lourde (liste E) à domicile, déplacement compris</th><td role="cell" data-l="Vous payez">6,97 €</td><td role="cell" data-l="Avec intervention majorée (BIM)">2,82 €</td><td role="cell" data-l="Honoraire total">39,63 €</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Séance au cabinet</th><td role="cell" data-l="Vous payez" data-n="6.25" data-b="2.5">6,25 €</td><td role="cell" data-l="Remboursé" data-n="26.02" data-b="29.77">26,02 €</td><td role="cell" data-l="Honoraire total">32,27 €</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Séance à domicile, déplacement compris</th><td role="cell" data-l="Vous payez" data-n="10.38" data-b="6.63">10,38 €</td><td role="cell" data-l="Remboursé" data-n="29.25" data-b="33.00">29,25 €</td><td role="cell" data-l="Honoraire total">39,63 €</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Suivi périnatal au cabinet</th><td role="cell" data-l="Vous payez" data-n="6.25" data-b="2.5">6,25 €</td><td role="cell" data-l="Remboursé" data-n="26.02" data-b="29.77">26,02 €</td><td role="cell" data-l="Honoraire total">32,27 €</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Pathologie lourde (liste E) au cabinet</th><td role="cell" data-l="Vous payez" data-n="3.88" data-b="1.38">3,88 €</td><td role="cell" data-l="Remboursé" data-n="28.39" data-b="30.89">28,39 €</td><td role="cell" data-l="Honoraire total">32,27 €</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Pathologie lourde (liste E) à domicile, déplacement compris</th><td role="cell" data-l="Vous payez" data-n="6.97" data-b="2.82">6,97 €</td><td role="cell" data-l="Remboursé" data-n="32.66" data-b="36.81">32,66 €</td><td role="cell" data-l="Honoraire total">39,63 €</td></tr>
         </tbody>
       </table>
     </div>
+    <noscript><p class="note">Avec intervention majorée (BIM), vous payez 2,50 € au cabinet et 6,63 € à domicile ; pour une pathologie lourde, 1,38 € au cabinet et 2,82 € à domicile.</p></noscript>
     <p class="note">Tarifs INAMI au 1er janvier 2027, pour une séance individuelle avec prescription. Montants donnés à titre indicatif.</p>
   </div>
 </section>
 
 <section id="questions">
   <div class="cadre questions">
-    <h2>Questions fréquentes</h2>
+    <h2 data-r>Questions fréquentes</h2>
     <div>
-      <details><summary>Faut-il une prescription ?</summary><p>Oui, demandez-la à votre médecin avant le premier rendez-vous. C'est elle qui permet le remboursement par la mutualité.</p></details>
-      <details><summary>Combien de séances sont remboursées ?</summary><p>Pour un problème courant, 18 séances par an au tarif habituel, puis le remboursement diminue. Pour un suivi périnatal, neuf séances par grossesse. D'autres situations donnent droit à davantage de séances.</p></details>
-      <details><summary>Combien de temps dure une séance ?</summary><p>30 minutes. La première peut durer un peu plus longtemps, le temps du bilan. <span class="conf">à confirmer</span></p></details>
-      <details><summary>Comment payer ?</summary><p>En espèces ou par Bancontact, à la fin de la séance. Vous recevez l'attestation pour votre mutualité. <span class="conf">à confirmer</span></p></details>
-      <details><summary>Que faire en cas d'empêchement ?</summary><p>Prévenez-moi dès que possible, idéalement 24 heures à l'avance, par téléphone ou par SMS. <span class="conf">à confirmer</span></p></details>
+      <details name="faq"><summary>Faut-il une prescription ?</summary><p>Oui, demandez-la à votre médecin avant le premier rendez-vous. C'est elle qui permet le remboursement par la mutualité.</p></details>
+      <details name="faq"><summary>Combien de séances sont remboursées ?</summary><p>Pour un problème courant, 18 séances par an au tarif habituel, puis le remboursement diminue. Pour un suivi périnatal, neuf séances par grossesse. D'autres situations donnent droit à davantage de séances.</p></details>
+      <details name="faq"><summary>Combien de temps dure une séance ?</summary><p>30 minutes. La première peut durer un peu plus longtemps, le temps du bilan. <span class="conf">à confirmer</span></p></details>
+      <details name="faq"><summary>Comment payer ?</summary><p>En espèces ou par Bancontact, à la fin de la séance. Vous recevez l'attestation pour votre mutualité. <span class="conf">à confirmer</span></p></details>
+      <details name="faq"><summary>Que faire en cas d'empêchement ?</summary><p>Prévenez-moi dès que possible, idéalement 24 heures à l'avance, par téléphone ou par SMS. <span class="conf">à confirmer</span></p></details>
     </div>
   </div>
 </section>
@@ -175,16 +196,22 @@
 <section class="contact" id="contact">
   <div class="cadre">
     <div>
-      <h2>Prendre rendez-vous</h2>
+      <h2 data-r>Prendre rendez-vous</h2>
       <p><a class="numero" href="tel:+32476435054">0476 43 50 54</a></p>
       <p>Si je ne réponds pas, je suis avec un patient. Laissez-moi un message ou envoyez un SMS, je vous rappelle.</p>
+      <p class="actions"><a class="btn" href="tel:+32476435054">Appeler</a> <a class="btn clair" href="sms:+32476435054">Envoyer un SMS</a> <a class="btn sombre" id="vcf" href="lucie-delhaye.vcf">Enregistrer le contact</a></p>
     </div>
-    <dl>
-      <div><dt>E-mail</dt><dd><a href="mailto:lucie.delhaye@hotmail.com">lucie.delhaye@hotmail.com</a></dd></div>
-      <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/profile.php?id=100092541997438" target="_blank" rel="noopener">Lucie Delhaye, kinésithérapeute</a></dd></div>
-      <div><dt>Adresse</dt><dd>Rue Anselme Mary 46 D, 7190 Écaussinnes <span class="conf">à confirmer</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Rue+Anselme+Mary+46+7190+Ecaussinnes" target="_blank" rel="noopener">Voir l'itinéraire</a></dd></div>
-      <div><dt>Horaires</dt><dd>Du lundi au vendredi, sur rendez-vous <span class="conf">à confirmer</span></dd></div>
-    </dl>
+    <div class="scene" data-r="carte">
+      <div class="bloc carte tuile">
+        <p class="carte-nom">Lucie Delhaye <span>Kinésithérapeute</span></p>
+        <dl>
+          <div><dt>Adresse</dt><dd>Rue Anselme Mary 46 D<br>7190 Écaussinnes <span class="conf">à confirmer</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Rue+Anselme+Mary+46+7190+Ecaussinnes" target="_blank" rel="noopener">Voir l'itinéraire</a></dd></div>
+          <div><dt>Horaires</dt><dd>Du lundi au vendredi, sur rendez-vous <span class="conf">à confirmer</span></dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:lucie.delhaye@hotmail.com">lucie.delhaye@hotmail.com</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/profile.php?id=100092541997438" target="_blank" rel="noopener">Lucie Delhaye, kinésithérapeute</a></dd></div>
+        </dl>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -198,18 +225,7 @@
   </div>
 </footer>
 
-<script>
-(function () {
-  var b = document.querySelector('.bouton-menu'), m = document.getElementById('menu');
-  function ferme() { m.classList.remove('ouvert'); b.setAttribute('aria-expanded', 'false'); }
-  b.addEventListener('click', function () { b.setAttribute('aria-expanded', m.classList.toggle('ouvert')); });
-  m.addEventListener('click', function (e) { if (e.target.tagName === 'A') ferme(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.classList.contains('ouvert')) { ferme(); b.focus(); } });
-  // Relecture de la maquette : à retirer à la mise en ligne définitive
-  var r = document.getElementById('relecture');
-  r.addEventListener('click', function () { var c = document.body.classList.toggle('sans-conf'); r.setAttribute('aria-pressed', c); r.textContent = (c ? 'Afficher' : 'Masquer') + ' les mentions «\u00a0à confirmer\u00a0»'; });
-})();
-</script>
+<div class="barre" role="group" aria-label="Contact rapide"><a class="btn" href="tel:+32476435054">Appeler</a><a class="btn clair" href="sms:+32476435054">SMS</a></div>
 <!-- fin -->
 </body>
 </html>
