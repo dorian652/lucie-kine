@@ -1,0 +1,257 @@
+<a class="evitement" href="#mouvement">Aller au contenu</a>
+
+<div class="scene" id="scene" aria-hidden="true"><canvas id="toile"></canvas></div>
+
+<header class="tete" id="tete">
+  <a class="marque" href="#accueil">Lucie Delhaye <span>kinésithérapeute</span></a>
+  <button class="bouton-menu" type="button" id="bouton-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Sections du site">
+    <a href="#mouvement">Soins</a>
+    <a href="#naissance">Grossesse et après</a>
+    <a href="#seance">Première séance</a>
+    <a href="#lucie">Le cabinet</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#questions" data-opt="questions">Questions</a>
+    <a class="btn" href="#rendez-vous">Prendre rendez-vous</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="accueil" id="accueil" data-fond="0"><div class="colle">
+  <div class="cadre" id="accueil-cadre">
+    <h1 id="nom"><span class="vh">Lucie Delhaye, kinésithérapeute à Écaussinnes</span>{{NOM}}</h1>
+    <div class="accueil-texte">
+      <p class="metier">Kinésithérapeute à Écaussinnes</p>
+      <p>Kinésithérapie générale à tout âge, rééducation périnéale, suivi avant et après la naissance. Au cabinet ou chez vous.</p>
+      <p class="actions"><a class="btn" href="#rendez-vous">Prendre rendez-vous</a> <a class="tel" href="tel:+32476435054">0476 43 50 54</a></p>
+    </div>
+  </div>
+  <button class="ballon" type="button" id="ballon" aria-label="Faire rebondir le ballon" hidden></button>
+</div></section>
+
+<section class="mouvement" id="mouvement" data-fond="1"><div class="colle">
+  <div class="poignee" id="poignee" aria-hidden="true"></div>
+  <div class="cadre">
+    <div class="zones">
+      <h2>Où <span class="nr">avez-vous</span> mal ?</h2>
+      <div class="zones-liste" id="zones" role="group" aria-label="Zones du corps">
+        <button type="button" data-zone="nuque" aria-pressed="false">Nuque</button>
+        <button type="button" data-zone="epaule" aria-pressed="false">Épaule</button>
+        <button type="button" data-zone="coude" aria-pressed="false">Coude et main</button>
+        <button type="button" data-zone="dos" aria-pressed="false">Dos</button>
+        <button type="button" data-zone="bassin" aria-pressed="false">Bassin</button>
+        <button type="button" data-zone="genou" aria-pressed="false">Genou</button>
+        <button type="button" data-zone="cheville" aria-pressed="false">Cheville et pied</button>
+      </div>
+    </div>
+    <div class="fiche zone-fiche" id="zone-fiche" aria-live="polite">
+      <h3>Choisissez une zone</h3>
+      <p>Touchez une articulation du mannequin ou un nom de la liste. Il vous montre le mouvement, je vous dis ce que je soigne.</p>
+      <p class="aide">Faites-le tourner en glissant le doigt ou la souris.</p>
+    </div>
+  </div>
+  <div class="pastilles" id="pastilles" aria-hidden="true" hidden></div>
+</div></section>
+
+<section class="recit droite" id="naissance">
+  <div class="pas" data-arret="2" data-fond="2"><div class="fiche">
+    <h2>Avant et après la naissance</h2>
+    <h3>Pendant la grossesse</h3>
+    <p>Soulager le dos et le bassin, garder de la mobilité, préparer l'accouchement : la respiration, les positions, la poussée. <span class="conf">à confirmer</span></p>
+  </div></div>
+  <div class="pas" data-arret="3" data-fond="3"><div class="fiche">
+    <h3>Après l'accouchement</h3>
+    <p>La rééducation du périnée commence en général six à huit semaines après la naissance, avec l'accord de votre médecin ou de votre gynécologue. On avance à votre rythme, et bébé peut venir avec vous. <span class="conf">à confirmer</span></p>
+    <p>Fuites urinaires, pesanteur, douleurs, cicatrice : ce sont des motifs de consultation fréquents. On en parle simplement.</p>
+  </div></div>
+  <div class="pas" data-arret="4" data-fond="4"><div class="fiche">
+    <h3>Reprendre le sport</h3>
+    <p>Course, salle, sport collectif : on remonte par étapes, une fois le périnée et les abdominaux prêts. <span class="conf">à confirmer</span></p>
+    <p class="fait">La mutualité rembourse jusqu'à neuf séances de kinésithérapie périnatale par grossesse, sur prescription.</p>
+  </div></div>
+</section>
+
+<section class="recit gauche" id="seance">
+  <div class="pas" data-arret="5" data-fond="5"><div class="fiche">
+    <h2>Votre première séance</h2>
+    <h3>On fait le point</h3>
+    <p>Vous m'expliquez ce qui vous gêne, au quotidien, au travail, au sport. J'examine la zone et vos mouvements, puis on fixe un objectif ensemble. <span class="conf">à confirmer</span></p>
+  </div></div>
+  <div class="pas" data-arret="6" data-fond="6"><div class="fiche">
+    <h3>On traite</h3>
+    <p>Thérapie manuelle, mobilisations, exercices guidés : le traitement s'adapte à votre situation et change au fil des séances.</p>
+  </div></div>
+  <div class="pas" data-arret="7" data-fond="7"><div class="fiche">
+    <h3>Vous continuez chez vous</h3>
+    <p>Vous repartez avec quelques exercices simples. C'est ce travail régulier, entre deux rendez-vous, qui fait durer les progrès.</p>
+  </div></div>
+</section>
+
+<div class="papier">
+
+<section class="lucie" id="lucie">
+  <div class="cadre">
+    <figure class="pente"><img src="{{BASE}}photos/lucie-708.webp" srcset="{{BASE}}photos/lucie-480.webp 480w, {{BASE}}photos/lucie-708.webp 708w" sizes="(max-width:820px) 92vw, 480px" width="708" height="944" alt="Lucie Delhaye, assise sur la table de soins de son cabinet, salue de la main" loading="lazy"></figure>
+    <div class="lucie-texte">
+      <h2>Bonjour, <span class="nr">je m'appelle Lucie.</span></h2>
+      <p>Je suis kinésithérapeute à Écaussinnes. Je prends en charge tous types de pathologies, au cabinet ou à domicile.</p>
+      <p>Je me suis spécialisée en rééducation périnéale et en pré et post-partum. Je continue à me former dans ce domaine pour vous garantir la meilleure prise en charge possible.</p>
+      <dl class="reperes">
+        <div><dt>Conventionnée</dt><dd>J'applique les tarifs officiels de l'INAMI.</dd></div>
+        <div><dt>Adresse</dt><dd>Rue Anselme Mary 46 D, 7190 Écaussinnes <span class="conf">adresse à confirmer</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Rue+Anselme+Mary+46+7190+Ecaussinnes" target="_blank" rel="noopener">Voir l'itinéraire</a></dd></div>
+        <div><dt>Horaires</dt><dd>Sur rendez-vous, du lundi au vendredi <span class="conf">jours et heures à confirmer</span></dd></div>
+        <div><dt>À domicile</dt><dd>À Écaussinnes et dans les environs, si vous ne pouvez pas vous déplacer <span class="conf">zone à confirmer</span></dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="cadre galerie" role="group" aria-label="Photos du cabinet">
+    <figure><img src="{{BASE}}photos/attente-1080.webp" srcset="{{BASE}}photos/attente-560.webp 560w, {{BASE}}photos/attente-1080.webp 1080w" sizes="(max-width:820px) 78vw, 380px" width="1080" height="1440" alt="Un fauteuil gris, une table ronde en bois avec des fleurs séchées, trois cadres et le nom de Lucie sur la vitre" loading="lazy"><figcaption>La salle d'attente</figcaption></figure>
+    <figure><img src="{{BASE}}photos/soins-1080.webp" srcset="{{BASE}}photos/soins-560.webp 560w, {{BASE}}photos/soins-1080.webp 1080w" sizes="(max-width:820px) 78vw, 380px" width="1080" height="1440" alt="La table de soins électrique devant une grande porte vitrée dépolie" loading="lazy"><figcaption>La salle de soins</figcaption></figure>
+    <figure><img src="{{BASE}}photos/reeducation-1080.webp" srcset="{{BASE}}photos/reeducation-560.webp 560w, {{BASE}}photos/reeducation-1080.webp 1080w" sizes="(max-width:820px) 78vw, 380px" width="1080" height="1440" alt="La salle au mur rose, avec le ballon, les tapis et le bureau" loading="lazy"><figcaption>La salle de rééducation</figcaption></figure>
+  </div>
+</section>
+
+<section class="tarifs" id="tarifs">
+  <div class="cadre">
+    <div class="tarifs-reglages">
+      <h2>Combien <span class="nr">allez-vous</span> payer ?</h2>
+      <fieldset><legend>Votre situation</legend>
+        <div class="choix" data-groupe="soin">
+          <label><input type="radio" name="soin" value="courante" checked><span>Douleur ou blessure courante</span></label>
+          <label><input type="radio" name="soin" value="perinatale"><span>Avant ou après une naissance</span></label>
+          <label><input type="radio" name="soin" value="lourde"><span>Pathologie lourde (liste E)</span></label>
+        </div></fieldset>
+      <fieldset><legend>Où ?</legend>
+        <div class="choix">
+          <label><input type="radio" name="lieu" value="cabinet" checked><span>Au cabinet</span></label>
+          <label><input type="radio" name="lieu" value="domicile"><span>À domicile</span></label>
+        </div></fieldset>
+      <label class="bascule"><input type="checkbox" id="bim"><span>J'ai droit à l'intervention majorée (BIM)</span></label>
+      <label class="curseur" for="nb"><span>Nombre de séances</span><output id="nb-val" for="nb">9</output></label>
+      <input type="range" id="nb" min="1" max="18" value="9">
+    </div>
+    <div class="ticket" aria-live="polite">
+      <p class="ticket-titre">Vous payez par séance</p>
+      <p class="ticket-prix" id="prix">6,25 €</p>
+      <div class="barre" aria-hidden="true"><i id="barre-vous"></i></div>
+      <p class="barre-legende"><span id="leg-vous">Vous : 6,25 €</span><span id="leg-mut">Mutualité : 26,02 €</span></p>
+      <dl class="ticket-lignes" id="lignes"></dl>
+      <p class="ticket-note" id="ticket-note"></p>
+    </div>
+    <div class="tarifs-pied">
+      <p>Tarifs INAMI au 1er janvier 2027, pour une séance individuelle de 30 minutes, avec prescription. Montants donnés à titre indicatif.</p>
+      <details><summary>Voir tous les tarifs</summary>
+        <div class="defile"><table>
+          <thead><tr><th scope="col">Séance de 30 minutes</th><th scope="col">Honoraire</th><th scope="col">Vous payez</th><th scope="col">Avec BIM</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Courante, au cabinet</th><td>32,27 €</td><td>6,25 €</td><td>2,50 €</td></tr>
+            <tr><th scope="row">Courante, à domicile</th><td>35,50 €</td><td>6,25 €</td><td>2,50 €</td></tr>
+            <tr><th scope="row">Déplacement, soin courant</th><td>4,13 €</td><td>4,13 €</td><td>4,13 €</td></tr>
+            <tr><th scope="row">Périnatale, au cabinet</th><td>32,27 €</td><td>6,25 €</td><td>2,50 €</td></tr>
+            <tr><th scope="row">Pathologie lourde, au cabinet</th><td>32,27 €</td><td>3,88 €</td><td>1,38 €</td></tr>
+            <tr><th scope="row">Pathologie lourde, à domicile</th><td>35,50 €</td><td>3,88 €</td><td>1,38 €</td></tr>
+            <tr><th scope="row">Déplacement, pathologie lourde</th><td>4,13 €</td><td>3,09 €</td><td>1,44 €</td></tr>
+          </tbody></table></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="rdv" id="rendez-vous">
+  <div class="cadre">
+    <div class="rdv-direct">
+      <h2>Prendre rendez-vous</h2>
+      <p><a class="grand-tel" href="tel:+32476435054">0476 43 50 54</a></p>
+      <p>Si je ne décroche pas, je suis avec un patient. Laissez un message ou envoyez un SMS, je vous rappelle.</p>
+      <ul class="canaux">
+        <li><a href="mailto:lucie.delhaye@hotmail.com">lucie.delhaye@hotmail.com</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=100092541997438" target="_blank" rel="noopener">Message privé sur Facebook</a></li>
+      </ul>
+    </div>
+    <div class="outil">
+      <div class="onglets" role="tablist" aria-label="Façons de demander un rendez-vous" data-opt="agenda">
+        <button type="button" role="tab" id="t-msg" aria-controls="p-msg" aria-selected="true">Préparer un message</button>
+        <button type="button" role="tab" id="t-age" aria-controls="p-age" aria-selected="false" tabindex="-1">Agenda en ligne (démonstration)</button>
+      </div>
+      <form id="p-msg" role="tabpanel" aria-labelledby="t-msg" class="panneau" novalidate>
+        <fieldset><legend>C'est pour</legend><div class="choix" id="motif">
+          <label><input type="radio" name="motif" value="une douleur ou une blessure" checked><span>Une douleur, une blessure</span></label>
+          <label><input type="radio" name="motif" value="une rééducation après une opération"><span>Après une opération</span></label>
+          <label><input type="radio" name="motif" value="un suivi de grossesse"><span>Une grossesse</span></label>
+          <label><input type="radio" name="motif" value="une rééducation après un accouchement"><span>Après un accouchement</span></label>
+          <label><input type="radio" name="motif" value=""><span>J'en parlerai de vive voix</span></label>
+        </div></fieldset>
+        <fieldset><legend>Où ?</legend><div class="choix">
+          <label><input type="radio" name="ou" value="au cabinet" checked><span>Au cabinet</span></label>
+          <label><input type="radio" name="ou" value="à domicile"><span>À domicile</span></label>
+        </div></fieldset>
+        <fieldset><legend>Vos disponibilités</legend><div class="choix" id="jours">
+          <label><input type="checkbox" name="jour" value="lundi"><span>Lundi</span></label><label><input type="checkbox" name="jour" value="mardi"><span>Mardi</span></label><label><input type="checkbox" name="jour" value="mercredi"><span>Mercredi</span></label><label><input type="checkbox" name="jour" value="jeudi"><span>Jeudi</span></label><label><input type="checkbox" name="jour" value="vendredi"><span>Vendredi</span></label>
+        </div><div class="choix" id="moments">
+          <label><input type="checkbox" name="moment" value="le matin"><span>Matin</span></label><label><input type="checkbox" name="moment" value="sur le temps de midi"><span>Midi</span></label><label><input type="checkbox" name="moment" value="l'après-midi"><span>Après-midi</span></label><label><input type="checkbox" name="moment" value="en fin de journée"><span>Fin de journée</span></label>
+        </div></fieldset>
+        <label class="champ" for="prenom">Votre nom <input id="prenom" name="prenom" type="text" autocomplete="name" maxlength="60"></label>
+        <div class="apercu"><p id="apercu"></p></div>
+        <p class="actions"><a class="btn" id="env-sms" href="#">Envoyer par SMS</a> <a class="btn clair" id="env-mail" href="#">Envoyer par e-mail</a> <button class="btn clair" type="button" id="copier">Copier le texte</button></p>
+        <p class="note">Le message part de votre téléphone ou de votre boîte mail. Ce site n'enregistre rien.</p>
+      </form>
+      <div id="p-age" role="tabpanel" aria-labelledby="t-age" class="panneau" hidden>
+        <p class="note demo">Créneaux inventés, pour montrer à quoi ressemblerait un agenda comme Rosa sur le site. Aucune réservation n'est enregistrée.</p>
+        <div id="agenda"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="questions" id="questions" data-opt="questions">
+  <div class="cadre">
+    <h2>Questions fréquentes</h2>
+    <div class="faq">
+      <details><summary>Faut-il une prescription ?</summary><p>Oui, demandez-la à votre médecin avant le premier rendez-vous. C'est elle qui permet le remboursement par la mutualité.</p></details>
+      <details><summary>Que dois-je apporter ?</summary><p>Votre prescription, votre carte d'identité et une vignette de mutualité. Ajoutez vos radios ou le rapport du médecin si vous en avez, et des vêtements dans lesquels vous bougez facilement.</p></details>
+      <details><summary>Combien de temps dure une séance ?</summary><p>Une séance dure 30 minutes. Comptez un peu plus la première fois, pour le bilan. <span class="conf">à confirmer</span></p></details>
+      <details><summary>Combien de séances sont remboursées ?</summary><p>Pour un problème courant, 18 séances au tarif habituel, puis le remboursement diminue. Pour un suivi périnatal, neuf séances par grossesse. D'autres situations donnent droit à davantage : on regarde ensemble laquelle correspond à la vôtre.</p></details>
+      <details><summary>Comment payer ?</summary><p>En espèces ou par Bancontact, à la fin de la séance. Vous recevez l'attestation pour votre mutualité. <span class="conf">à confirmer</span></p></details>
+      <details><summary>Et si je dois annuler ?</summary><p>Prévenez-moi dès que possible, idéalement 24 heures à l'avance, par téléphone ou par SMS. La place servira à quelqu'un d'autre. <span class="conf">à confirmer</span></p></details>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<section class="contact" id="contact" data-fond="8">
+  <div class="cadre">
+    <div class="contact-texte fiche">
+      <h2>À bientôt au cabinet.</h2>
+      <p><a class="grand-tel" href="tel:+32476435054">0476 43 50 54</a></p>
+      <p>Rue Anselme Mary 46 D<br>7190 Écaussinnes <span class="conf">adresse à confirmer</span></p>
+      <p class="actions"><a class="btn" href="#rendez-vous">Prendre rendez-vous</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <p>Lucie Delhaye, kinésithérapeute conventionnée. INAMI 546597-95. Numéro d'entreprise <span class="conf">à compléter</span></p>
+    <p>Ce site n'utilise ni cookie, ni mesure d'audience, et n'enregistre aucune donnée de santé. En cas d'urgence, appelez le 112.</p>
+  </div>
+</footer>
+
+<aside class="commandes" aria-label="Commandes de la page">
+  <button type="button" id="pause" class="rond" aria-pressed="false" hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="i-pause" d="M6 4v12M14 4v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="i-lire" d="M6 3.6v12.8L16.4 10z" fill="currentColor"/></svg><span class="vh" id="pause-txt">Mettre l'animation en pause</span></button>
+  <div class="maquette">
+    <div class="maquette-panneau" id="maq-panneau" hidden>
+      <p class="maquette-titre">Réglages de la maquette</p>
+      <p class="note">Les étiquettes <span class="conf">à confirmer</span> marquent ce que Lucie doit valider.</p>
+      <label><input type="checkbox" data-cle="conf" checked> Étiquettes « à confirmer »</label>
+      <label><input type="checkbox" data-cle="agenda" checked> Agenda en ligne (démonstration)</label>
+      <label><input type="checkbox" data-cle="questions" checked> Questions fréquentes</label>
+      <label><input type="checkbox" data-cle="trois" checked> Décor en 3D</label>
+      <p class="note">Ce panneau disparaîtra du site final.</p>
+    </div>
+    <button type="button" class="rond large" id="maq" aria-expanded="false" aria-controls="maq-panneau"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h7M14 6h3M3 14h3M10 14h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="14" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Maquette</button>
+  </div>
+</aside>
