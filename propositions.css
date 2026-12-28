@@ -1,0 +1,28 @@
+/* Page de choix de l'image d'accueil : à supprimer une fois le choix fait */
+.bande{position:sticky;top:0;z-index:25;display:flex;align-items:center;justify-content:center;gap:1.4rem;height:78px;padding:0 1rem;background:var(--encre);color:#fff}
+.bande p{flex:none;min-width:15.5rem;font:400 1.15rem/1.2 var(--titre)}
+.bande strong{font-weight:500}
+.bande div{display:flex;gap:.55rem;overflow-x:auto;scrollbar-width:none;padding:8px 4px}
+.bande button{position:relative;flex:none;width:72px;height:54px;padding:0;border:0;border-radius:11px;overflow:hidden;cursor:pointer;background:#3A4149;opacity:.72;transition:opacity .2s,transform .3s var(--ressort),box-shadow .2s}
+.bande button:hover{opacity:1}
+.bande button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px var(--encre),0 0 0 5.5px #fff}
+.bande :focus-visible{outline-color:#fff}
+.bande img{width:100%;height:100%;object-fit:cover}
+.bande span{position:absolute;left:4px;bottom:4px;min-width:20px;padding:0 5px;border-radius:6px;background:#fff;color:var(--encre);font:500 .85rem/20px var(--titre)}
+.tete{top:78px}
+html{scroll-padding-top:170px}
+.barre{display:none!important}
+.relief.prop{--mx:0;--my:0;background:#E9D6CF}
+.variante{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .5s,transform .9s var(--sort),visibility 0s .5s}
+.variante.active{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.relief .variante>img:only-child{inset:-3%;width:106%;max-width:none;height:106%;object-fit:cover;object-position:50% 50%;transform:translate(calc(var(--mx)*-1.3%),calc(var(--my)*-1%));transition:transform .6s var(--sort)}
+.relief .variante[data-v=lucie]>img{object-position:40% 0}
+.relief .variante[data-v=salle]>img{object-position:30% 40%}
+.trio{perspective:1200px}
+.relief .trio img{inset:auto;object-fit:cover;border-radius:22px;--tranche:#CDAA9E;transition:transform .7s var(--sort);max-width:none}
+.relief .trio .t1{left:6%;top:6%;width:56%;height:76%;object-position:40% 0;transform:rotateY(calc(var(--mx)*5deg)) rotateX(calc(var(--my)*-4deg)) translate(calc(var(--mx)*-6px),calc(var(--my)*-5px))}
+.relief .trio .t2{left:58%;top:12%;width:37%;height:34%;z-index:2;transform:rotateY(calc(var(--mx)*7deg)) rotateX(calc(var(--my)*-5deg)) translate(calc(var(--mx)*-15px),calc(var(--my)*-12px))}
+.relief .trio .t3{left:55%;top:51%;width:34%;height:32%;z-index:3;object-position:80% 100%;transform:rotateY(calc(var(--mx)*9deg)) rotateX(calc(var(--my)*-6deg)) translate(calc(var(--mx)*-24px),calc(var(--my)*-20px))}
+@media (max-width:1240px){.bande p{min-width:0;width:12rem}}
+@media (max-width:860px){.bande{height:104px;flex-direction:column;align-items:stretch;justify-content:center;gap:.1rem;padding:0}.bande p{width:auto;padding-left:18px;font-size:1.05rem}.bande div{padding:7px 18px}.bande button{width:62px;height:48px}.tete{top:104px}html{scroll-padding-top:180px}}
+@media (max-width:680px){.relief.prop{height:clamp(270px,46svh,400px)}.relief .trio .t1{height:86%}.relief .trio .t2{height:39%}.relief .trio .t3{height:38%;top:54%}}

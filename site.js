@@ -117,6 +117,7 @@
   /* Photo du cabinet en profondeur */
   const relief = $('.relief');
   const lance = async () => {
+    if (!relief.dataset.photo) return;
     if (calme.matches || (navigator.connection && navigator.connection.saveData)) return;
     const c = document.createElement('canvas'), gl = c.getContext('webgl', { antialias: false, powerPreference: 'low-power' });
     if (!gl) return;
