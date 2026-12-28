@@ -114,62 +114,13 @@
     })(t0);
   })));
 
-  /* Photo du cabinet en profondeur */
-  const relief = $('.relief');
-  const lance = async () => {
-    if (!relief.dataset.photo) return;
-    if (calme.matches || (navigator.connection && navigator.connection.saveData)) return;
-    const c = document.createElement('canvas'), gl = c.getContext('webgl', { antialias: false, powerPreference: 'low-power' });
-    if (!gl) return;
-    const image = async u => { const i = new Image(); i.src = u; await i.decode(); return i; };
-    const [photo, prof] = await Promise.all([image(relief.dataset.photo), image(relief.dataset.profondeur)]);
-    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
-    const pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x,-a.y)*.5+.5;gl_Position=vec4(a,0.,1.);}'));
-    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float;varying vec2 v;uniform sampler2D p,d;uniform vec2 o,e,c;
-      void main(){vec2 u=(v-.5)*e+c;float l=1.,a=1.;vec2 q=u;
-        for(int i=0;i<18;i++){q=u-o*(l-.34);if(texture2D(d,q).r>=l)break;a=l;l-=1./18.;}
-        for(int i=0;i<5;i++){float m=(a+l)*.5;q=u-o*(m-.34);if(texture2D(d,q).r>=m)l=m;else a=m;}
-        gl_FragColor=texture2D(p,u-o*(l-.34));}`));
-    gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
-    gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'a'), 2, gl.FLOAT, false, 0, 0);
-    [photo, prof].forEach((im, i) => {
-      gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
-      for (const [k, w] of [['WRAP_S', 'CLAMP_TO_EDGE'], ['WRAP_T', 'CLAMP_TO_EDGE'], ['MIN_FILTER', 'LINEAR'], ['MAG_FILTER', 'LINEAR']]) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl[w]);
-    });
-    const u = n => gl.getUniformLocation(pr, n);
-    gl.uniform1i(u('p'), 0); gl.uniform1i(u('d'), 1);
-    const uo = u('o'), ue = u('e'), uc = u('c'), ratio = 1080 / 1440;
-    c.setAttribute('aria-hidden', 'true'); relief.append(c);
-    let l = 1, h = 1, tourne = false, visible = true, mx = 0, my = 0, x = -1.6, y = .5, t0 = performance.now(), actif = t0;
-    const taille = () => { const k = Math.min(devicePixelRatio || 1, 2); l = c.width = Math.max(1, Math.round(relief.clientWidth * k)); h = c.height = Math.max(1, Math.round(relief.clientHeight * k)); gl.viewport(0, 0, l, h); reveille(); };
-    const image1 = t => {
-      if (!visible) { tourne = false; return; }
-      const oisif = borne((t - actif - 14000) / 3000, 0, 1), der = 1 - oisif, s = (t - t0) / 1000;
-      const defil = borne(scrollY / innerHeight, 0, 1);
-      const cx = mx + Math.sin(s * .55) * .38 * der, cy = my + Math.cos(s * .42) * .25 * der - defil * 1.5;
-      x += (cx - x) * .055; y += (cy - y) * .055;
-      const entree = Math.pow(1 - borne(s / 1.8, 0, 1), 3), zoom = .93 - entree * .1;
-      const a = l / h, ex = Math.min(1, a / ratio) * zoom, ey = Math.min(1, ratio / a) * zoom;
-      gl.uniform2f(uo, x * .056, y * .036); gl.uniform2f(ue, ex, ey);
-      gl.uniform2f(uc, .5, borne(.66, ey / 2 + .02, 1 - ey / 2 - .02));
-      gl.drawArrays(gl.TRIANGLES, 0, 3); c.classList.add('pret');
-      if (oisif >= 1 && Math.abs(cx - x) + Math.abs(cy - y) < .002) { tourne = false; return; }
-      requestAnimationFrame(image1);
-    };
-    const reveille = () => { if (oisifLong()) t0 = performance.now() - 4000; actif = performance.now(); if (!tourne && visible) { tourne = true; requestAnimationFrame(image1); } };
-    const oisifLong = () => performance.now() - actif > 17000;
-    new ResizeObserver(taille).observe(relief);
-    new IntersectionObserver(e => { visible = e[0].isIntersecting; if (visible) reveille(); }).observe(relief);
-    if (souris) addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; if (visible) reveille(); }, { passive: true });
-    addEventListener('scroll', () => visible && reveille(), { passive: true });
-    c.addEventListener('webglcontextlost', () => c.remove());
-  };
-  lance().catch(() => {});
+  /* Photos d'accueil : elles glissent à des profondeurs différentes, sous la souris ou au défilement sur téléphone */
+  const trio = $('.trio');
+  if (trio && !calme.matches) {
+    const pose = (x, y) => { trio.style.setProperty('--mx', x); trio.style.setProperty('--my', y); };
+    if (souris) addEventListener('pointermove', e => scrollY < innerHeight && pose(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1), { passive: true });
+    else addEventListener('scroll', () => scrollY < innerHeight && pose(0, scrollY / innerHeight * 1.8), { passive: true });
+  }
 
   /* Relecture de la maquette : à retirer à la mise en ligne définitive */
   const r = $('#relecture');
