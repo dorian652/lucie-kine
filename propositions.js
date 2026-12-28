@@ -1,6 +1,6 @@
 /* Page de choix de l'image d'accueil : à supprimer une fois le choix fait */
 (() => {
-  const noms = {"lucie": [1, "Lucie vous accueille", "Photo"], "salle": [2, "La salle rose", "Photo"], "trio": [3, "Trois photos", "Photo"], "seance": [4, "La séance", "3D"], "cabinet": [5, "Le mini-cabinet", "3D"], "ballon": [6, "L'étirement", "3D"], "maman": [7, "Jeune maman", "3D"], "colonne": [8, "La colonne", "3D"]};
+  const noms = {"lucie": [1, "Lucie vous accueille", "Photo"], "salle": [2, "La salle rose", "Photo"], "trio": [3, "Trois photos", "Photo"], "seance": [4, "La séance", "3D"], "cabinet": [5, "Le cabinet de Lucie", "3D"], "ballon": [6, "L'étirement", "3D"], "maman": [7, "Jeune maman", "3D"], "colonne": [8, "La colonne", "3D"]};
   const b = [...document.querySelectorAll('.bande button')], v = [...document.querySelectorAll('.variante')], t = document.querySelector('.bande strong'), r = document.querySelector('.relief');
   const cles = b.map(x => x.dataset.v);
   const montre = (k, defile) => {

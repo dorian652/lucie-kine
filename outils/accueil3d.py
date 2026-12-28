@@ -18,7 +18,7 @@ def os2(a, c, l1, l2, pole):
     x = (l1*l1-l2*l2+L2*L2)/(2*L2); h = math.sqrt(max(0, l1*l1-x*x)); p = A(*pole); p = norme(p-d*(p@d)); return a+d*x+p*h, c
 def loc(P, c, f, s, u): return [sum((P[i]-c[i])*e[i] for i in range(3)) for e in (f, s, u)]
 
-def perso(bassin, haut, avant, mains, pieds, poles_c, poles_g, f=None, u=None, cheveux='chignon', cc=ENCRE, top=ROSE, bas=ENCRE, chaussures=BLANC, dirpieds=None, dirmains=None, penche_tete=0, parent=None, ventre=0, manches=.55, tunique=.02):
+def perso(bassin, haut, avant, mains, pieds, poles_c, poles_g, f=None, u=None, cheveux='chignon', cc=ENCRE, top=ROSE, bas=ENCRE, chaussures=BLANC, dirpieds=None, dirmains=None, penche_tete=0, parent=None, ventre=0, manches=.55, tunique=.02, pull=False, visage=False):
     b = A(*bassin); up = norme(haut); av = A(*avant); av = norme(av-up*(av@up)); s = np.cross(up, av)       # s : côté gauche du personnage
     po = b+up*.42; cou = b+up*.565; f = norme(f) if f is not None else av; u = norme(u) if u is not None else up; f = norme(f-u*(f@u)); sd = np.cross(u, f)
     te = cou+u*.215+f*.02
@@ -28,9 +28,20 @@ def perso(bassin, haut, avant, mains, pieds, poles_c, poles_g, f=None, u=None, c
     def F_haut(P):
         d = uni(cone(P, b+up*.12, po, .16, .168), cone(P, ep[0], ep[1], .082, .082), .13); d = uni(d, cone(P, b+up*(.05-tunique)+s*.082, b+up*(.05-tunique)-s*.082, .158, .158), .11)
         if ventre: d = uni(d, boule(P, b+up*.17+av*.11, ventre), .12)
-        for i in (0, 1): d = uni(d, cone(P, ep[i], ep[i]+(co[i]-ep[i])*manches, .082, .074), .03)
+        for i in (0, 1):
+            d = uni(d, cone(P, ep[i], ep[i]+(co[i]-ep[i])*(1 if pull else manches), .082, .074), .03)
+            if pull: d = uni(d, cone(P, co[i], co[i]+(ma[i]-co[i])*.86, .073, .062), .03)
         return d
-    forme('haut', F_haut, [b-up*tunique-up*.1, po, *ep, *co, b+up*.17+av*.11], .2+ventre, top, parent)
+    forme('haut', F_haut, [b-up*tunique-up*.1, po, *ep, *co, *(ma if pull else []), b+up*.17+av*.11], .2+ventre, top, parent, .006 if pull else .0135)
+    if pull:                                                          # rayures du pull : couleur par sommet
+        me = sorted((m for m in bpy.data.meshes if m.name.startswith('haut')), key=lambda m: m.name)[-1]
+        X = np.zeros(len(me.vertices)*3, 'f'); me.vertices.foreach_get('co', X); X = X.reshape(-1, 3); T = [X[:, 0], X[:, 1], X[:, 2]]
+        dt = cone(T, b, po+up*.02, .165, .19); par = (X-b)@up+.012
+        for i in (0, 1):
+            d1, d2 = cone(T, ep[i], co[i], .08, .074), cone(T, co[i], ma[i], .072, .06); e1 = norme(co[i]-ep[i]); e2 = norme(ma[i]-co[i]); L1 = np.linalg.norm(co[i]-ep[i])
+            t1 = np.clip((X-ep[i])@e1, 0, L1); t2 = L1+np.clip((X-co[i])@e2, 0, 1); bras_ = np.minimum(d1, d2) < dt; par = np.where(bras_, np.where(d1 < d2, t1, t2)+.055, par)
+        k = np.clip((np.abs((par/.128) % 1-.5)-.25)*22+.5, 0, 1)[:, None]; C = A(*lin('#1D1E22')[:3])*(1-k)+A(*lin('#EBDCC2')[:3])*k
+        at = me.color_attributes.new('raies', 'FLOAT_COLOR', 'POINT'); at.data.foreach_set('color', np.concatenate([C, np.ones((len(C), 1))], 1).astype('f').ravel())
     def F_bas(P):
         d = uni(cone(P, ha[0], ha[1], .135, .135), cone(P, b, b+up*.06, .15, .15), .08)
         for i in (0, 1): d = uni(d, uni(cone(P, ha[i], ge[i], .128, .088), cone(P, ge[i], ge[i]+(ch[i]-ge[i])*.86, .088, .062), .03), .035)
@@ -44,18 +55,29 @@ def perso(bassin, haut, avant, mains, pieds, poles_c, poles_g, f=None, u=None, c
         forme('pied', lambda P: uni(cone(P, ch[i]-d*.035-n*.03, ch[i]+d*.15-n*.045, .062, .052), cone(P, ch[i]-d*.01, ch[i]-d*.01+n*.01, .056, .052), .03), [ch[i]-d*.1, ch[i]+d*.2, ch[i]-n*.05], .09, chaussures, parent, .011)
     forme('cou', lambda P: cone(P, cou-up*.05, te-u*.08, .066, .06), [cou, te], .1, PEAU, parent)
     forme('tete', lambda P: ell(loc(P, te, f, sd, u), (0, 0, 0), (.148, .138, .172)), [te], .2, PEAU, parent, .011)
+    if visage:
+        F = lambda x, y, z: tuple(te+f*x+sd*y+u*z)
+        for k in (1, -1):
+            o = sph(F(.136, .05*k, .018), (.013, .013, .019), ENCRE, parent); sph(F(.121, .078*k, -.032), (.022, .022, .015), ROSE, parent)
+            tube([F(.139-1.3*y*y, y, .062-.22*abs(abs(y)-.05)*(1 if abs(y) > .05 else .25)) for y in np.linspace(.05*k-.021, .05*k+.021, 9)], .0042, cc, parent)
+        forme('sourire', lambda P: (lambda Q: np.maximum(ell(Q, (.112, 0, -.042), (.036, .046, .040)), Q[2]+.044))(loc(P, te, f, sd, u)), [F(.12, 0, -.05)], .07, BLANC, parent, .003)
+        tube([F(.1395-1.15*y*y, y, -.0425+1.2*y*y) for y in np.linspace(-.047, .047, 15)], .0045, BORD, parent)
+        tube([F(.139-1.15*y*y-.35*(.046-abs(y))*.2, y, -.043-.038*math.sqrt(max(0, 1-(y/.047)**2))) for y in np.linspace(-.047, .047, 25)], .0045, BORD, parent)
     if cheveux == 'boucles':
-        pts = []; N = 150
-        for k in range(N):
+        pts = []; N = 120
+        for k in range(N):                                            # calotte ondulée
             z = 1-2*(k+.5)/N; r = math.sqrt(1-z*z); t = k*2.39996; x, y = r*math.cos(t), r*math.sin(t)
-            if x*.95-z*.62 < .12 and z > -.62: pts.append((A(x*.155-.012, y*.152, z*.18+.012), .05+.012*((k*7) % 5)/4))
-        for k in range(46):
-            t = math.pi*(.34+1.32*(k*.618 % 1)); h = -.06-.20*((k*.377) % 1); pts.append((A(math.cos(t)*.135-.03, math.sin(t)*(.165+.02*((k*3) % 4)/3), h), .05+.01*((k*5) % 3)/2))
+            if x*.95-z*.62 < .10 and z > -.55: pts.append((A(x*.158-.012, y*.156, z*.183+.014), .044+.016*((k*7) % 5)/4))
+        for m in range(15):                                           # mèches qui tombent sur les épaules
+            t = math.radians(74+212*m/14); lg = 6 if 2 < m < 12 else 5
+            for q in range(lg*2):
+                z = -.01-q*.022-.012*(m % 3); w = q*.95+m*2.1; e = 1+.10*q/lg
+                pts.append((A(math.cos(t)*.150*e-.022+.020*math.cos(w), math.sin(t)*.172*e+.020*math.sin(w), z), .043-.0012*q+.006*(m % 2)))
         def F_ch(P):
             Q = loc(P, te, f, sd, u); d = np.maximum(ell(Q, (-.022, 0, .02), (.165, .16, .182)), Q[0]*.95-Q[2]*.62-.012)
-            for c0, r0 in pts: d = uni(d, boule(Q, c0, r0), .016)
+            for c0, r0 in pts: d = uni(d, boule(Q, c0, r0), .010)
             return d
-        forme('cheveux', F_ch, [te], .36, cc, parent, .0105)
+        forme('cheveux', F_ch, [te], .36, cc, parent, .0075)
     else:
         def F_ch(P):
             Q = loc(P, te, f, sd, u); d = np.maximum(ell(Q, (-.022, 0, .025), (.168, .162, .18)), Q[0]*.92-Q[2]*.62-.02)
@@ -174,10 +196,13 @@ if scene == 'cabinet':
     plante((1.24, 1.08, .74), .055, g, 24, .36)
     for k, m in enumerate((PALE, ROSE, BORD)):
         yc = -.52-.30*k; boite((x0+.012, yc, 1.12), (.025, .235, .32), BOIS, .006, g); boite((x0+.026, yc, 1.12), (.008, .195, .28), CREME, 0, g); c = cyl((x0+.032, yc, 1.12), .055, .008, m, 0, g); c.rotation_euler = (0, math.pi/2, 0)
-    v = vide((-.12, .33, .03), g); v.scale = (.74,)*3
-    perso((0, 0, .86), (.03, 0, 1), (.28, -1, 0), [(.52, -.10, 1.72), (-.27, -.06, .84)], [(.10, 0, .07), (-.09, .01, .07)],
-          [(1, 0, -.7), (-1, .3, 0)], [(0, -1, 0), (0, -1, 0)], f=(.34, -1, -.04), u=(.05, 0, 1), cheveux='boucles', cc=BRUN, top=BORD, bas=ENCRE, dirmains=[(.1, -.05, 1), None], parent=v, tunique=.08, manches=.62)
-    cam = dict(pos=(5.4, -7.4, 5.6), vise=(-.02, .1, .50), larg=5.35)
+    # Lucie comme sur sa photo : assise au bord de la table, un bras levé, pull rayé et jean
+    PULL = mat('pull', '#FFFFFF', .85, 0); nt = PULL.node_tree; an = nt.nodes.new('ShaderNodeAttribute'); an.attribute_name = 'raies'; nt.links.new(an.outputs['Color'], nt.nodes['Principled BSDF'].inputs['Base Color'])
+    JEAN = mat('jean', '#8FA9BD', .8, 0); CROCS = mat('crocs', '#A9ABAE', .35, .3); K = .86; v = vide((.22, -.60, .03), g); v.scale = (K,)*3; ht = (.615-.03)/K
+    q = perso((0, 0, ht+.13), (.17, .13, 1), (.45, -.9, 0), [(.37, .22, ht+.055), (-.40, -.22, ht+1.09)], [(-.22, -.50, .075), (-.36, -.47, .085)],
+          [(.3, .4, 0), (-1, -.2, -.3)], [(.2, -1, .6), (.2, -1, .6)], f=(.52, -1, .30), u=(.10, .30, 1), cheveux='boucles', cc=BRUN, top=PULL, bas=JEAN, chaussures=CROCS, dirpieds=[(.05, -1, 0), (-.35, -1, 0)], dirmains=[(.8, .3, -.12), (-.18, -.1, 1)], parent=v, tunique=.05, pull=True, visage=True)
+    d = norme(q['mains'][1]-q['coudes'][1]); bpy.ops.mesh.primitive_torus_add(major_radius=.05, minor_radius=.021, major_segments=48, minor_segments=16, location=tuple(q['mains'][1]-d*.01)); o = bpy.context.object; o.rotation_euler = Vector(tuple(d)).to_track_quat('Z', 'Y').to_euler(); fini(o, BORD, 0, v)
+    cam = dict(pos=(5.4, -7.4, 5.6), vise=(-.02, .1, .52), larg=float(os.environ.get('LARG', '5.2')))
 
 # --- fond de studio, lumière, caméra
 prof = [(-9, 0), (3.2, 0)]+[(3.2+2.2*math.sin(a), 2.2-2.2*math.cos(a)) for a in np.linspace(.1, math.pi/2, 14)]+[(5.4, 12)]
