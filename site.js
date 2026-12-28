@@ -12,14 +12,15 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('ouvert')) { ferme(); bouton.focus(); } });
 
   /* Apparitions au défilement */
-  const joue = el => { el.classList.remove('joue'); void el.offsetWidth; el.classList.add('joue'); };
+  /* Objets 3D : un aller-retour à l'arrivée de la carte, puis à chaque survol ou toucher */
+  const joue = t => { const v = t.querySelector('video'); if (!v || calme.matches || !v.paused && !v.ended) return; if (v.ended) v.currentTime = 0; v.play().catch(() => {}); };
   const vus = new IntersectionObserver(l => l.forEach(e => {
     if (!e.isIntersecting) return;
     vus.unobserve(e.target); e.target.classList.add('vu');
-    if (e.target.querySelector('svg')) setTimeout(() => joue(e.target), 500);
+    if (e.target.querySelector('video')) { e.target.querySelector('video').preload = 'auto'; setTimeout(() => joue(e.target), 450 + 260 * (+e.target.style.getPropertyValue('--i') || 0)); }
   }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
   $$('[data-r]').forEach(e => vus.observe(e));
-  $$('.soins .tuile').forEach((t, i) => { t.style.setProperty('--i', i); t.addEventListener('pointerenter', () => t.classList.contains('vu') && joue(t)); });
+  $$('.soins .tuile').forEach((t, i) => { t.style.setProperty('--i', i); ['pointerenter', 'click'].forEach(n => t.addEventListener(n, () => t.classList.contains('vu') && joue(t))); });
 
   /* Relief : les cartes et les boutons suivent le pointeur */
   if (souris) $$('.tuile, .btn').forEach(t => {

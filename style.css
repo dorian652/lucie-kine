@@ -87,17 +87,9 @@ ul,ol{padding-left:1.15em}
 li{margin-top:.35rem}
 li::marker{color:var(--action)}
 article ul{margin-top:.8rem;line-height:1.5}
-.soins svg{display:block;width:100%;max-width:210px;margin:0 0 1.1rem -.4rem;overflow:visible}
-svg path,svg circle{fill:none;vector-effect:non-scaling-stroke;stroke:var(--encre);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-svg .fin{stroke:var(--tranche);stroke-width:3.5}
-svg .accent{stroke:var(--action)}
-svg .art{fill:#fff;stroke-width:4.5}
-svg .plein{fill:var(--action);stroke:#fff;stroke-width:3}
-.jambe{transform-origin:110px 45px}
-.plancher{transform-origin:100px 106px}
-.ventre{transform-origin:104px 88px}
-.bebe{transform-origin:110px 88px}
-.porte{transform-origin:98px 100px;fill:#fff}
+/* Objets 3D : vidéos courtes calculées sous Blender, sur fond blanc comme la carte */
+.objet{margin:calc(1px - 1.6rem) calc(1px - 1.6rem) .9rem;padding-top:.75rem;border-radius:23px 23px 0 0;overflow:hidden}
+.objet video{display:block;width:100%;height:auto;aspect-ratio:5/4;transform:translate(calc(var(--ry)*.9px),calc(var(--rx)*-.9px));transition:transform .5s var(--sort)}
 
 /* Deux colonnes */
 .deux{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2.2rem,7vw,7rem);align-items:start}
@@ -209,12 +201,6 @@ details[open]::details-content{height:auto;opacity:1}
   .js [data-r=carte]{transform:perspective(1200px) rotateY(-38deg)}
   .js [data-r].vu{opacity:1}
   .js [data-r=carte].vu{transform:none}
-  .joue .jambe{animation:jambe 2.6s ease-in-out}
-  .joue .plancher{animation:plancher 2.8s ease-in-out}
-  .joue .ventre{animation:ventre 2.8s ease-in-out}
-  .joue .bebe{animation:bebe 2.8s ease-in-out}
-  .joue .visite{animation:visite 2.8s ease-in-out forwards}
-  .joue .porte{animation:porte 2.8s ease-in-out forwards}
   @supports (animation-timeline:view()){.photo img{animation:glisse linear both;animation-timeline:view()}}
 }
 @keyframes monte{from{transform:translateY(105%) rotate(4deg);font-weight:150}}
@@ -222,16 +208,10 @@ details[open]::details-content{height:auto;opacity:1}
 @keyframes ouvre{from{clip-path:inset(0 0 100% 0 round 32px)}to{clip-path:inset(0 round 32px)}}
 @keyframes souleve{from{opacity:0;transform:perspective(1100px) translateY(60px) rotateX(-22deg)}}
 @keyframes glisse{from{transform:none}to{transform:translateY(-10.5%)}}
-@keyframes jambe{0%,100%{transform:none}35%,55%{transform:rotate(-78deg)}}
-@keyframes plancher{0%,100%{transform:none}30%,50%{transform:scaleY(.12)}75%{transform:scaleY(.8)}}
-@keyframes ventre{0%,100%{transform:none}40%{transform:scale(1.09,1.03)}}
-@keyframes bebe{0%,100%{transform:none}25%{transform:translate(3px,-5px) scale(1.12)}60%{transform:translate(-2px,3px)}}
-@keyframes visite{0%{transform:none}45%,100%{transform:translateX(84px)}}
-@keyframes porte{0%,40%{transform:none}70%,100%{transform:scaleX(.28) skewY(-14deg)}}
 
 @media (min-width:1900px) and (min-height:900px){html{font-size:112.5%}.cadre{max-width:1560px}}
 @media (min-width:2300px){.relief{width:calc(50vw - 20px);margin-right:20px}.accueil>.cadre:first-child{min-height:min(calc(100svh - 200px),1080px)}}
-@media (max-width:1240px){.soins{grid-template-columns:repeat(2,minmax(0,1fr))}.soins svg{max-width:180px}}
+@media (max-width:1240px){.soins{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1060px){
   .bouton-menu{display:inline-flex}
   #menu{display:none;position:absolute;left:12px;right:12px;top:calc(100% + 4px);flex-direction:column;align-items:stretch;gap:0;background:var(--blanc);padding:.6rem 1.5rem 1.7rem;border-radius:24px;box-shadow:0 9px 0 var(--tranche),0 40px 60px -20px rgb(35 40 46/.45)}
@@ -281,7 +261,6 @@ details[open]::details-content{height:auto;opacity:1}
 }
 @media (max-width:620px){
   .soins{grid-template-columns:minmax(0,1fr)}
-  .soins svg{max-width:150px}
   .essentiel{grid-template-columns:minmax(0,1fr);gap:1.1rem;padding:1.4rem 1.6rem 1.5rem}
   .carte{padding:1.6rem 1.4rem 1.1rem}
   .carte dl div{grid-template-columns:minmax(0,1fr);gap:.1rem}
