@@ -17,9 +17,12 @@
   const vus = new IntersectionObserver(l => l.forEach(e => {
     if (!e.isIntersecting) return;
     vus.unobserve(e.target); e.target.classList.add('vu');
-    if (e.target.querySelector('video')) { e.target.querySelector('video').preload = 'auto'; setTimeout(() => joue(e.target), 450 + 260 * (+e.target.style.getPropertyValue('--i') || 0)); }
+    if (e.target.querySelector('video')) { setTimeout(() => joue(e.target), 450 + 260 * (+e.target.style.getPropertyValue('--i') || 0)); }
   }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
   $$('[data-r]').forEach(e => vus.observe(e));
+  /* Les vidéos se chargent un écran avant d'arriver à la rubrique */
+  const proche = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { proche.disconnect(); if (!calme.matches) $$('video').forEach(v => { v.preload = 'auto'; }); } }), { rootMargin: '0px 0px 110% 0px' });
+  proche.observe($('.soins'));
   $$('.soins .tuile').forEach((t, i) => { t.style.setProperty('--i', i); ['pointerenter', 'click'].forEach(n => t.addEventListener(n, () => t.classList.contains('vu') && joue(t))); });
 
   /* Relief : les cartes et les boutons suivent le pointeur */
