@@ -25,6 +25,49 @@
   proche.observe($('.soins'));
   $$('.soins .tuile').forEach((t, i) => { t.style.setProperty('--i', i); ['pointerenter', 'click'].forEach(n => t.addEventListener(n, () => t.classList.contains('vu') && joue(t))); });
 
+  /* Téléphone : chaque soin s'ouvre dans une feuille qui monte du bas de l'écran */
+  const feuille = $('.feuille'), corps = $('.feuille-corps');
+  let origine = null;
+  const fermer = () => {
+    if (!feuille.open || feuille.classList.contains('part')) return;
+    const fin = () => { feuille.classList.remove('part'); feuille.style.transform = ''; feuille.close(); };
+    if (calme.matches) return fin();
+    feuille.classList.add('part'); feuille.style.transform = ''; setTimeout(fin, 260);
+  };
+  $$('.soins .tuile').forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ouvrir'; b.setAttribute('aria-haspopup', 'dialog');
+    b.innerHTML = '<span>Détails</span>'; b.setAttribute('aria-label', 'Détails : ' + $('h3', t).textContent);
+    b.addEventListener('click', () => {
+      origine = b; corps.replaceChildren(...[...t.children].filter(e => e !== b).map(e => e.cloneNode(true)));
+      $('h3', corps).id = 'feuille-titre';
+      feuille.showModal(); feuille.scrollTop = 0;
+      const v = $('video', corps); v.muted = true; v.preload = 'auto'; if (!calme.matches) setTimeout(() => v.play().catch(() => {}), 320);
+      v.addEventListener('click', () => { if (v.ended) v.play().catch(() => {}); });
+    });
+    t.append(b);
+  });
+  $('.feuille-tete button').addEventListener('click', fermer);
+  feuille.addEventListener('cancel', e => { e.preventDefault(); fermer(); });
+  feuille.addEventListener('close', () => { corps.replaceChildren(); if (origine) origine.focus({ preventScroll: true }); });
+  feuille.addEventListener('click', e => { if (e.target === feuille && e.clientY < feuille.getBoundingClientRect().top) fermer(); });
+  matchMedia('(min-width: 681px)').addEventListener('change', e => e.matches && fermer());
+  document.addEventListener('touchstart', () => {}, { passive: true });   // Safari sur iPhone : active l'effet d'enfoncement au doigt
+  /* Glisser vers le bas pour fermer */
+  let y0 = null;
+  feuille.addEventListener('touchstart', e => { y0 = feuille.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+  feuille.addEventListener('touchmove', e => {
+    if (y0 === null) return;
+    const d = e.touches[0].clientY - y0;
+    if (d > 0 && feuille.scrollTop <= 0) { feuille.style.transition = 'none'; feuille.style.transform = `translateY(${d}px)`; if (e.cancelable) e.preventDefault(); }
+  }, { passive: false });
+  const lache = e => {
+    if (y0 === null) return;
+    const d = e.changedTouches[0].clientY - y0; y0 = null; feuille.style.transition = '';
+    if (d > 90 && feuille.style.transform) fermer(); else feuille.style.transform = '';
+  };
+  feuille.addEventListener('touchend', lache); feuille.addEventListener('touchcancel', lache);
+
   /* Relief : les cartes et les boutons suivent le pointeur */
   if (souris) $$('.tuile, .btn').forEach(t => {
     const force = t.classList.contains('btn') ? 9 : 6;
