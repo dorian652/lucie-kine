@@ -52,10 +52,10 @@ export async function chargerDecor(base, env) {
       #include <colorspace_fragment>
       }`, toneMapped: false });
     else {
-      m = eclairer(new THREE.MeshStandardMaterial({ color: C(d.c), roughness: d.r, metalness: 0, lightMap: tex, lightMapIntensity: Math.PI * plage.plage, envMap: d.env ? env : null, envMapIntensity: d.env || 0, side: nom === 'herbe' ? THREE.DoubleSide : THREE.FrontSide }),
+      m = eclairer(new THREE.MeshStandardMaterial({ color: C(d.c), roughness: d.r, metalness: 0, lightMap: tex, lightMapIntensity: Math.PI * plage.plage, envMap: d.env ? env : null, envMapIntensity: d.env || 0, polygonOffset: nom === 'affiche2' || nom === 'cadre' || nom === 'natte', polygonOffsetFactor: nom === 'affiche2' ? -1 : -2, polygonOffsetUnits: nom === 'affiche2' ? -4 : -8, side: nom === 'herbe' ? THREE.DoubleSide : THREE.FrontSide }),
         { fixe: true, couleur: d.couleur, rugosite: d.rugosite, cle: nom, decl: 'float decodeL(float x){return x;}' });
       const obc = m.onBeforeCompile; // l'image est encodée en gamma 2,2
-      m.onBeforeCompile = (sh, r) => { obc(sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_maps>', THREE.ShaderChunk.lights_fragment_maps).replace('vec4 lightMapTexel = texture2D( lightMap, vLightMapUv );', 'vec4 lightMapTexel = texture2D( lightMap, vLightMapUv ); lightMapTexel.rgb=pow(lightMapTexel.rgb,vec3(2.2));'); };
+      m.onBeforeCompile = (sh, r) => { obc(sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_maps>', THREE.ShaderChunk.lights_fragment_maps).replace('vec4 lightMapTexel = texture2D( lightMap, vLightMapUv );', 'vec4 lightMapTexel = texture2D( lightMap, vLightMapUv ); lightMapTexel.rgb=pow(lightMapTexel.rgb,vec3(2.2));' + (nom === 'affiche2' ? 'lightMapTexel.rgb=max(lightMapTexel.rgb,vec3(.21,.20,.19));' : '')); };
     }
     const me = new THREE.Mesh(g, m); me.name = nom; me.receiveShadow = !d.verre; me.castShadow = !tris.has(nom); me.matrixAutoUpdate = false; me.frustumCulled = false; groupe.add(me);
   }
